@@ -1,0 +1,507 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* =========================================================
+   COSTA RICA LANDING · DESIGN TOKENS + COMPONENT CLASSES
+   Source of truth: DESIGN.md (ported from the design's tokens.css).
+   Three layers: 1 primitives -> 2 semantic -> 3 component.
+   Components consume semantic or component tokens, never primitives.
+   The system has no dark theme.
+   ========================================================= */
+
+/* ---------- Tailwind bridge: brand tokens as utilities ---------- */
+@theme inline {
+  /* shadcn theme (mapped to semantic tokens below) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* font */
+  --font-sans: var(--font-family);
+  --font-heading: var(--font-family);
+
+  /* brand: surfaces */
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-inverse: var(--bg-inverse);
+  --color-brand: var(--bg-brand);
+  --color-accent-yellow: var(--bg-accent-yellow);
+  --color-accent-yellow-soft: var(--bg-accent-yellow-soft);
+  --color-accent-pink: var(--bg-accent-pink);
+  --color-accent-mint: var(--bg-accent-mint);
+  --color-accent-blue: var(--bg-accent-blue);
+  --color-overlay: var(--bg-overlay);
+  /* brand: text */
+  --color-copy: var(--text-primary);
+  --color-strong: var(--text-strong);
+  --color-on-dark: var(--text-on-dark);
+  --color-on-brand: var(--text-on-brand);
+  --color-highlight: var(--text-highlight);
+  --color-on-image: var(--text-on-image);
+  /* brand: actions, borders, feedback */
+  --color-action-primary: var(--action-primary-bg);
+  --color-action-primary-fg: var(--action-primary-fg);
+  --color-action-primary-icon: var(--action-primary-icon-bg);
+  --color-action-secondary: var(--action-secondary-bg);
+  --color-action-secondary-fg: var(--action-secondary-fg);
+  --color-action-secondary-icon: var(--action-secondary-icon-bg);
+  --color-action-inverse: var(--action-inverse-bg);
+  --color-action-inverse-fg: var(--action-inverse-fg);
+  --color-link: var(--action-link);
+  --color-focus: var(--focus-ring);
+  --color-line: var(--border-default);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-on-dark: var(--border-on-dark);
+  --color-error: var(--feedback-error);
+  --color-error-text: var(--feedback-error-text);
+}
+
+/* ---------- 1. PRIMITIVES (raw values) ---------- */
+:root {
+  /* Color (original site variable names in comments) */
+  --cr-green-900: #005240;   /* --c-primary / --c-text / --c-bg-green-dark */
+  --cr-green-200: #c4dcc4;   /* --c-bg-green / --c-text-green */
+  --cr-yellow-300: #fedd74;  /* --c-bg-yellow-dark / --c-highlight-yellow */
+  --cr-yellow-100: #ffe89e;  /* --c-bg-yellow / --c-warning */
+  --cr-pink-100: #ffc6de;    /* --c-bg-pink */
+  --cr-pink-300: #fa97f1;    /* --c-bg-pink-med / --c-highlight-pink */
+  --cr-pink-500: #e458d7;    /* --c-bg-pink-dark */
+  --cr-blue-100: #b6e0e0;    /* --c-bg-blue */
+  --cr-blue-500: #49a2a2;    /* --c-bg-blue-dark */
+  --cr-orange-500: #ff6e2e;  /* --c-bg-orange */
+  --cr-red-300: #ff6867;     /* --c-bg-red */
+  --cr-red-500: #f74c4b;     /* --c-bg-red-dark / --c-error */
+  --cr-red-700: #de3535;     /* --c-bg-xdark */
+  --cr-ink: #0c0f0f;         /* --c-text-dark / --c-bg-black */
+  --cr-sand: #fcfaf2;        /* --c-bg-sand / --c-text-light */
+  --cr-white: #ffffff;       /* --c-background */
+  --cr-black-a50: rgba(0, 0, 0, 0.5);
+  --cr-black-a60: rgba(0, 0, 0, 0.6);
+  --cr-black-a25: rgba(0, 0, 0, 0.25);
+  --cr-black-a45: rgba(0, 0, 0, 0.45);
+  --cr-black-a70: rgba(0, 0, 0, 0.7);
+  --cr-black-a75: rgba(0, 0, 0, 0.75);
+  --cr-ink-a00: rgba(12, 15, 15, 0);
+  --cr-ink-a80: rgba(12, 15, 15, 0.8);
+  --cr-sand-a20: rgba(252, 250, 242, 0.2);
+
+  /* Typography. --font-poppins is set by next/font on <html>. */
+  --font-family: var(--font-poppins), Helvetica, Arial, sans-serif;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --rem: 10px;
+
+  /* Spacing (base 10px) */
+  --space-0: 0px;
+  --space-1: 5px;
+  --space-2: 10px;
+  --space-3: 15px;
+  --space-4: 20px;
+  --space-5: 30px;
+  --space-6: 40px;
+  --space-7: 50px;
+  --space-8: 60px;
+  --space-9: 80px;
+  --space-10: 120px;
+  --space-11: 160px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-sm: 5px;
+  --radius-pill: 10em;
+
+  /* Control sizes and borders */
+  --size-control: 50px;
+  --size-icon: 20px;      /* estimated; source value TBD */
+  --size-icon-sm: 16px;
+  --border-1: 1px;
+  --border-2: 2px;
+
+  /* Motion. Source site values are TBD; these are the landing's decisions (DESIGN.md §9).
+     Every animation is gated by prefers-reduced-motion (see section 11). */
+  --dur-fast: 150ms;     /* hover and press feedback */
+  --dur-base: 300ms;     /* small state changes */
+  --dur-slow: 600ms;     /* entrances and image zoom */
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(.16, 1, .3, 1);
+  --stagger: 80ms;       /* delay step between siblings (multiplied by an integer) */
+  --zoom-scale: 1.05;    /* photo scale on card hover */
+}
+
+/* ---------- 2. SEMANTIC (by role) ---------- */
+:root {
+  /* Surfaces */
+  --bg-page: var(--cr-white);
+  --bg-surface: var(--cr-sand);
+  --bg-inverse: var(--cr-ink);
+  --bg-brand: var(--cr-green-900);
+  --bg-accent-yellow: var(--cr-yellow-300);
+  --bg-accent-yellow-soft: var(--cr-yellow-100);
+  --bg-accent-pink: var(--cr-pink-100);
+  --bg-accent-mint: var(--cr-green-200);
+  --bg-accent-blue: var(--cr-blue-100);
+  --bg-overlay: var(--cr-black-a60);
+
+  /* Text */
+  --text-primary: var(--cr-green-900);
+  --text-strong: var(--cr-ink);
+  --text-on-dark: var(--cr-sand);
+  --text-on-brand: var(--cr-green-200);
+  --text-highlight: var(--cr-pink-300);   /* decorative display type only */
+  --text-on-image: var(--cr-sand);
+
+  /* Actions */
+  --action-primary-bg: var(--cr-yellow-300);
+  --action-primary-fg: var(--cr-ink);
+  --action-primary-icon-bg: var(--cr-yellow-100);
+  --action-secondary-bg: var(--cr-green-900);
+  --action-secondary-fg: var(--cr-green-200);
+  --action-secondary-icon-bg: var(--cr-ink);
+  --action-inverse-bg: var(--cr-sand);
+  --action-inverse-fg: var(--cr-green-900);
+  --action-link: var(--cr-green-900);
+  --focus-ring: var(--cr-pink-500);
+
+  /* Borders */
+  --border-default: var(--cr-green-900);
+  --border-subtle: var(--cr-green-200);
+  --border-on-dark: var(--cr-sand-a20);
+
+  /* Feedback */
+  --feedback-error: var(--cr-red-700);
+  --feedback-error-text: var(--cr-ink);
+  --feedback-warning-bg: var(--cr-yellow-100);
+  --feedback-success-bg: var(--cr-green-200);
+}
+
+/* ---------- 3. COMPONENT ---------- */
+:root {
+  --btn-height: var(--size-control);
+  --btn-radius: var(--radius-sm);
+  --btn-pad-x: var(--space-5);
+  --btn-icon-box: var(--size-control);
+  --btn-gap: var(--space-4);
+  --chip-radius: var(--radius-pill);
+  --chip-pad-y: var(--space-2);
+  --chip-pad-x: var(--space-4);
+  --field-height: var(--size-control);
+  --field-radius: var(--radius-sm);
+  --field-border: var(--border-default);
+  --card-radius: var(--radius-sm);
+  --card-pad: var(--space-5);
+  --card-bg: var(--bg-page);  /* DESIGN.md: should reference the semantic token */
+  --nav-height: 105px;        /* raw value from the site (>= 740); mobile overrides it in the responsive scale */
+  --hero-overlay: linear-gradient(180deg, var(--cr-ink-a00) 30%, var(--cr-black-a60) 100%);
+  /* Veil for the real hero photo: protects the nav at the top and the headline at the bottom. */
+  --hero-overlay-strong: linear-gradient(180deg, var(--cr-black-a70) 0%, var(--cr-black-a25) 20%, var(--cr-black-a45) 40%, var(--cr-black-a75) 100%);
+
+  /* Output formats (social and banner); defined by the system, unused by the landing */
+  --fmt-margin-social: var(--space-9);
+  --fmt-margin-banner: var(--space-8);
+  --fmt-safe-top-story: 250px;
+  --fmt-safe-bottom-story: 340px;
+  --fs-fmt-display: 160px;
+  --fs-fmt-title: 96px;
+  --fs-fmt-title-banner: 72px;
+  --fs-fmt-body: 40px;
+  --fs-fmt-min-social: 36px;
+  --fs-fmt-min-banner: 28px;
+  --fmt-btn-height: 100px;
+}
+
+/* ---------- shadcn theme -> semantic tokens ---------- */
+:root {
+  --background: var(--bg-page);
+  --foreground: var(--text-primary);
+  --card: var(--card-bg);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-page);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--action-primary-bg);
+  --primary-foreground: var(--action-primary-fg);
+  --secondary: var(--action-secondary-bg);
+  --secondary-foreground: var(--action-secondary-fg);
+  --muted: var(--bg-surface);
+  --muted-foreground: var(--text-primary);
+  --accent: var(--bg-accent-mint);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--feedback-error);
+  --border: var(--border-default);
+  --input: var(--field-border);
+  --ring: var(--focus-ring);
+  --radius: var(--radius-sm);
+}
+
+/* ---------- 4. RESPONSIVE SCALE (type + grid + layout) ----------
+   Resolved with container queries on .ds-scope so each block responds
+   to its own width. Desktop >= 1200, tablet 740-1199, mobile < 740. */
+.ds-scope { container-type: inline-size; container-name: scope; }
+.ds-scope > * {
+  --fs-display: 200px;  --lh-display: 1.1; --ls-display: 0.1em;
+  --fs-h1: 80px;        --lh-h1: 1;
+  --fs-h2l: 44px;       --lh-h2l: 1;
+  --fs-h2: 30px;        --lh-h2: 1;
+  --fs-h3: 20px;        --lh-h3: 1;
+  --fs-h4: 15px;        --lh-h4: 1;
+  --fs-lead: 22px;      --lh-lead: 1.4;  --ls-lead: 0.5px;
+  --fs-body: 16px;      --lh-body: 1.4;
+  --fs-btn: 16px;       --lh-btn: 1.1;   --ls-btn: 0.16px;
+  --fs-eyebrow: 14px;   --lh-eyebrow: 1.15; --ls-eyebrow: 2px;
+  --fs-caption: 12px;   --lh-caption: 1.4;
+  --page-margin: 5.2cqi;
+  --col-gap: 2.5cqi;
+  --row-gap: var(--space-5);
+  --row-spacing: var(--space-9);
+  --row-spacing-large: var(--space-10);
+  --grid-cols: 12;
+  --hero-min-h: 880px;
+  --span-a: 5; --span-b: 6; --span-even: 6;
+  --cols-dest: 4; --cols-cat: 3; --cols-photo: 4; --cols-pillar: 3; --cols-foot: 4;
+  --per-view-photo: 4;   /* carousel slides visible at once */
+  --nav-links: flex; --nav-menu: none;
+}
+@container scope (max-width: 1199px) {
+  .ds-scope > * {
+    --fs-display: 160px; --fs-h1: 60px; --fs-h2l: 28px; --fs-h2: 24px; --fs-h3: 16px;
+    --fs-lead: 20px; --fs-body: 15px; --fs-btn: 15px;
+    --grid-cols: 8;
+    --hero-min-h: 960px; --span-a: 8; --span-b: 8; --span-even: 8;
+    --cols-dest: 2; --cols-cat: 2; --cols-photo: 2; --cols-pillar: 3; --cols-foot: 4;
+    --per-view-photo: 2;
+    --nav-links: none; --nav-menu: inline-flex;
+  }
+}
+@container scope (max-width: 959px) {
+  .ds-scope > * { --fs-display: 120px; }
+}
+@container scope (max-width: 739px) {
+  .ds-scope > * {
+    --fs-display: 80px; --fs-h1: 40px; --fs-lead: 18px;
+    --page-margin: 5.5cqi; --row-spacing: var(--space-8); --row-spacing-large: var(--space-8);
+    --grid-cols: 4; --col-gap: var(--space-3);
+    --hero-min-h: 680px; --span-a: 4; --span-b: 4; --span-even: 4;
+    --cols-dest: 2; --cols-cat: 1; --cols-photo: 2; --cols-pillar: 1; --cols-foot: 2;
+    --per-view-photo: 1.2;  /* peek of the next slide signals it scrolls */
+    --nav-height: var(--space-9);  /* 80px: compact header with the menu button */
+  }
+}
+
+/* ---------- 5. BASE ---------- */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* One focus treatment for every interactive element (DESIGN.md §9). */
+:focus-visible {
+  outline: var(--border-2) solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.ds-scope { font-family: var(--font-family); color: var(--text-primary); background: var(--bg-page); -webkit-font-smoothing: antialiased; }
+.ds-scope *, .ds-scope *::before, .ds-scope *::after { box-sizing: border-box; }
+.ds-scope img { display: block; max-width: 100%; }
+
+/* ---------- 6. TEXT STYLES ---------- */
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); font-weight: var(--fw-bold); margin: 0; }
+.t-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--fw-semibold); margin: 0; }
+.t-h2l { font-size: var(--fs-h2l); line-height: var(--lh-h2l); font-weight: var(--fw-semibold); margin: 0; }
+.t-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-semibold); margin: 0; }
+.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-semibold); margin: 0; }
+.t-h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-semibold); margin: 0; }
+.t-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); letter-spacing: var(--ls-lead); font-weight: var(--fw-medium); margin: 0; }
+.t-body { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--fw-regular); margin: 0; }
+.t-body-strong { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); margin: 0; }
+.t-eyebrow { font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow); letter-spacing: var(--ls-eyebrow); font-weight: var(--fw-medium); text-transform: uppercase; margin: 0; }
+.t-caption { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-regular); margin: 0; }
+
+/* Colour utilities (semantic tokens only) */
+.c-primary { color: var(--text-primary); } .c-strong { color: var(--text-strong); }
+.c-on-dark { color: var(--text-on-dark); } .c-on-brand { color: var(--text-on-brand); }
+.c-highlight { color: var(--text-highlight); }
+.bg-yellow { background: var(--bg-accent-yellow); } .bg-yellow-soft { background: var(--bg-accent-yellow-soft); }
+.bg-pink { background: var(--bg-accent-pink); } .bg-mint { background: var(--bg-accent-mint); }
+.bg-blue { background: var(--bg-accent-blue); }
+
+/* ---------- 7. LAYOUT ---------- */
+/* Tailwind v4 ships a `container` utility (width: 100% + breakpoint max-widths)
+   that shares this class name. Reset it: the design grid is fluid, with no max width. */
+.container { margin-inline: var(--page-margin); width: auto; max-width: none; }
+.section { padding-block: var(--row-spacing); }
+.section--lg { padding-block: var(--row-spacing-large); }
+.stack-1 { display: flex; flex-direction: column; gap: var(--space-1); }
+.stack-3 { display: flex; flex-direction: column; gap: var(--space-3); }
+.stack-4 { display: flex; flex-direction: column; gap: var(--space-4); }
+.stack-5 { display: flex; flex-direction: column; gap: var(--space-5); }
+.stack-8 { display: flex; flex-direction: column; gap: var(--space-8); }
+.row-2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.row-4 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+
+/* ---------- 8. ATOMS ---------- */
+.link-arrow { display: inline-flex; align-items: center; gap: var(--space-2); color: inherit; text-decoration: none; font-weight: var(--fw-semibold); font-size: var(--fs-btn); line-height: var(--lh-btn); }
+.link-arrow svg { width: var(--size-icon-sm); height: var(--size-icon-sm); transition: transform var(--dur-fast) var(--ease-standard); }
+.link-arrow:hover svg { transform: translateX(var(--space-1)); }
+.link-arrow:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+
+/* Field (used on shadcn Input / Label) */
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.field__label { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); color: inherit; }
+.field__input { height: var(--field-height); padding: 0 var(--space-4); border: var(--border-1) solid var(--field-border); border-radius: var(--field-radius); background: var(--bg-page); color: var(--text-strong); font-family: var(--font-family); font-size: var(--fs-body); width: 100%; box-shadow: none; }
+.field__input::placeholder { color: var(--text-primary); }
+.field__input:focus-visible { outline: var(--border-2) solid var(--focus-ring); outline-offset: var(--border-1); border-color: var(--field-border); }
+.field__input.is-error, .field__input.is-error:focus-visible { border-width: var(--border-2); border-color: var(--feedback-error); }
+.field__error { display: flex; align-items: flex-start; gap: var(--space-1); margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--feedback-error-text); }
+.field__error svg { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; color: var(--feedback-error); }
+.form-success { padding: var(--space-3) var(--space-4); border-radius: var(--field-radius); background: var(--feedback-success-bg); color: var(--text-primary); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); margin: 0; }
+.check { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--fs-caption); line-height: var(--lh-caption); }
+
+.ico { width: var(--size-icon); height: var(--size-icon); flex: none; }
+
+/* Real image. --focus = crop point centred on the subject. */
+.media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.hero__veil.hero__veil--strong { background: var(--hero-overlay-strong); }
+
+/* ---------- 9. MOLECULES ---------- */
+.card-dest { display: flex; flex-direction: column; gap: var(--space-3); color: var(--text-primary); text-decoration: none; }
+.card-dest__media { aspect-ratio: 4 / 5; border-radius: var(--card-radius); }
+.card-dest__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.card-pillar { padding: var(--space-6) var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.card-pillar__media { aspect-ratio: 1 / 1; border-radius: var(--card-radius); }
+.card-cat { display: flex; flex-direction: column; gap: var(--space-2); color: inherit; text-decoration: none; padding-block: var(--space-4); border-top: var(--border-1) solid var(--border-on-dark); }
+.card-photo { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 3 / 4; border-radius: var(--radius-none); }
+.zoom-frame { overflow: hidden; border-radius: var(--card-radius); }
+.zoom-frame--square { border-radius: var(--radius-none); }
+.card-dest__meta svg { transition: transform var(--dur-fast) var(--ease-standard); }
+.card-dest:hover .card-dest__meta svg { transform: translateX(var(--space-1)); }
+.pager { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-caption); font-weight: var(--fw-semibold); }
+
+/* ---------- 10. ORGANISMS ---------- */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--nav-height); }
+.nav__links { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+.nav__links a { color: inherit; text-decoration: none; font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); letter-spacing: var(--ls-btn); text-transform: uppercase; display: inline-flex; gap: var(--space-1); align-items: center; }
+.nav__links a:hover, .nav__panel a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+.nav__panel a { color: inherit; text-decoration: none; }
+/* Sheet panel reuses the scale scope but sits on the brand surface. */
+.ds-scope.nav__scope { background: transparent; color: var(--text-on-brand); }
+.logo { display: inline-flex; flex-direction: column; line-height: 1; color: inherit; text-decoration: none; }
+.logo__script { font-size: var(--fs-caption); font-style: italic; font-weight: var(--fw-medium); }
+.logo__word { font-size: var(--fs-h3); font-weight: var(--fw-bold); letter-spacing: var(--ls-eyebrow); }
+
+.hero { position: relative; overflow: hidden; color: var(--text-on-image); display: flex; flex-direction: column; }
+.hero__media { position: absolute; inset: 0; }
+.hero__veil { position: absolute; inset: 0; background: var(--hero-overlay); pointer-events: none; }
+.hero__content { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; }
+
+.repeat-band { overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.repeat-band__line { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--fw-semibold); white-space: nowrap; color: var(--text-highlight); margin: 0; }
+
+.footer { background: var(--bg-surface); color: var(--text-primary); }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.footer__col a { color: inherit; text-decoration: none; font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.footer__col a:hover { text-decoration: underline; }
+.social { display: flex; gap: var(--space-2); }
+.social a { display: inline-flex; width: var(--space-7); height: var(--space-7); align-items: center; justify-content: center; border-radius: var(--radius-sm); border: var(--border-1) solid var(--border-default); color: var(--text-primary); }
+.social svg { width: var(--size-icon); height: var(--size-icon); }
+/* Hover/focus: fill with the secondary action pair (green-200 on green-900, 6.31:1). */
+.social a { transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
+.social a:hover, .social a:focus-visible { background: var(--action-secondary-bg); color: var(--action-secondary-fg); border-color: var(--action-secondary-bg); }
+@media (prefers-reduced-motion: no-preference) {
+  .social svg { transition: transform var(--dur-fast) var(--ease-standard); }
+  .social a:hover svg { transform: translateY(calc(var(--border-2) * -1)); }
+}
+
+/* ---------- 10c. PAGE PATTERNS ---------- */
+.lp-hero { min-height: var(--hero-min-h); }
+.lp-split { display: grid; grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--space-5); align-items: end; }
+.lp-split__a { grid-column: 1 / span var(--span-a); }
+.lp-split__b { grid-column: span var(--span-b) / -1; }
+.lp-split--even > :first-child { grid-column: 1 / span var(--span-even); }
+.lp-split--even > :last-child { grid-column: span var(--span-even) / -1; }
+/* Modifiers extracted from inline styles in the design markup */
+.lp-split__a--full { grid-column: 1 / -1; }
+.lp-split--flush { column-gap: var(--space-0); row-gap: var(--space-0); align-items: stretch; }
+.lp-split--start { align-items: start; }
+.lp-split--center { align-items: center; }
+.lp-cols { display: grid; column-gap: var(--col-gap); row-gap: var(--space-6); }
+.lp-cols--dest { grid-template-columns: repeat(var(--cols-dest), minmax(0, 1fr)); }
+.lp-cols--cat { grid-template-columns: repeat(var(--cols-cat), minmax(0, 1fr)); row-gap: var(--space-0); }
+.lp-cols--photo { grid-template-columns: repeat(var(--cols-photo), minmax(0, 1fr)); row-gap: var(--col-gap); }
+.lp-cols--pillar { grid-template-columns: repeat(var(--cols-pillar), minmax(0, 1fr)); column-gap: var(--space-0); row-gap: var(--space-0); }
+.lp-cols--foot { grid-template-columns: repeat(var(--cols-foot), minmax(0, 1fr)); row-gap: var(--space-6); }
+.lp-cols--ruled { padding-top: var(--space-6); border-top: var(--border-1) solid var(--border-default); }
+.lp-nav-links { display: var(--nav-links); }
+.lp-nav-menu { display: var(--nav-menu); }
+.lp-media-band { position: relative; display: flex; align-items: center; justify-content: center; min-height: calc(var(--space-11) * 4); }
+.lp-media-band .repeat-band { position: absolute; inset: 0; }
+.lp-media-band__photo { position: relative; width: 60%; aspect-ratio: 3 / 4; }
+/* Mobile: the stacked band only needs section rhythm around the photo, not the desktop min-height. */
+@container scope (max-width: 739px) {
+  .lp-media-band { min-height: 0; padding-block: var(--row-spacing); }
+}
+.card-cat .link-arrow { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+/* Fixed-ratio images: height comes from aspect-ratio, not the container */
+.card-dest__media.media, .card-photo.media, .card-pillar__media.media, .lp-photo-43.media, .lp-media-band__photo.media { height: auto; }
+.card-pillar__media.media, .card-dest__media.media, .lp-photo-43.media { border-radius: var(--card-radius); }
+.lp-photo-43 { aspect-ratio: 4 / 3; border-radius: var(--card-radius); }
+
+/* ---------- 11. MOTION ----------
+   All motion lives here and only runs when the user has not asked for reduced
+   motion. Content is visible by default: without JS (or without
+   IntersectionObserver) nothing is ever hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: Reveal sets data-reveal="pending" on mount, "shown" when in view. */
+  .reveal { transition: opacity var(--dur-slow) var(--ease-entrance), transform var(--dur-slow) var(--ease-entrance); transition-delay: calc(var(--reveal-delay, 0) * var(--stagger)); }
+  .reveal[data-reveal="pending"] { opacity: 0; transform: translateY(var(--space-5)); }
+
+  /* Hero entrance on load (CSS only). */
+  @keyframes rise-in { from { opacity: 0; transform: translateY(var(--space-5)); } to { opacity: 1; transform: none; } }
+  .hero-in { animation: rise-in var(--dur-slow) var(--ease-entrance) both; animation-delay: calc(var(--hero-step, 0) * var(--stagger)); }
+  .hero-in--1 { --hero-step: 1; } .hero-in--2 { --hero-step: 2; } .hero-in--3 { --hero-step: 3; } .hero-in--4 { --hero-step: 4; }
+}
+
+/* Photo zoom inside an overflow-hidden frame, only on devices that hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .zoom-frame > .media { transition: transform var(--dur-slow) var(--ease-standard); }
+  .card-dest:hover .zoom-frame > .media,
+  .card-pillar:hover .zoom-frame > .media,
+  .carousel-slide:hover .zoom-frame > .media { transform: scale(var(--zoom-scale)); }
+}
+
+/* Reduced motion: collapse every transition and animation (also covers shadcn/Radix). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
